@@ -1,6 +1,5 @@
 
-const { after } = require('node:test');
-const db = require('../database');
+
 const test = require('node:test');
 const assert = require('node:assert');
 const request = require('supertest');
@@ -26,7 +25,4 @@ test('GET /health should return success status', async () => {
         response.body.message,
         'Pharmacy Management System is healthy'
     );
-});
-after(() => {
-    db.end();
 });
