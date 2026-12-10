@@ -12,7 +12,7 @@ pipeline {
         stage('Install Dependencies') {
             steps {
                 dir('backend') {
-                    bat 'npm.cmd ci'
+                    sh 'npm ci'
                 }
             }
         }
@@ -20,7 +20,7 @@ pipeline {
         stage('Run Automated Tests') {
             steps {
                 dir('backend') {
-                    bat 'npm.cmd test'
+                    sh 'npm test'
                 }
             }
         }
