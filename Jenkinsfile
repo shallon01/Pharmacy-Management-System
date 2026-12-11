@@ -1,6 +1,7 @@
 
 node {
     stage('Checkout') {
+        checkout scm
         echo 'Source code checked out from GitHub'
     }
 
