@@ -1,89 +1,30 @@
-pipeline {
-    agent any
 
-    stages {
-        stage('Checkout') {
-            steps {
-                echo 'Source code checked out from GitHub'
-            }
-        }
+node {
+    stage('Checkout') {
+        echo 'Source code checked out from GitHub'
+    }
 
-        stage('Install Dependencies') {
-            steps {
-                dir('backend') {
-                    sh 'npm ci'
-                }
-            }
-        }
-
-        stage('Run Automated Tests') {
-            steps {
-                dir('backend') {
-                    sh 'npm test'
-                }
-            }
-        }
-
-        stage('Build Docker Images') {
-            steps {
-                sh 'docker compose -p pharmacy-management-system build'
-            }
-        }
-
-        stage('Deploy Application') {
-            steps {
-                sh 'docker compose -p pharmacy-management-system up -d'
-            }
-        }
-
-        stage('Verify Deployment') {
-            steps {
-                sh 'docker compose -p pharmacy-management-system ps'
-            }
+    stage('Install Dependencies') {
+        dir('backend') {
+            sh 'npm ci'
         }
     }
-}pipeline {
-    agent any
 
-    stages {
-        stage('Checkout') {
-            steps {
-                echo 'Source code checked out from GitHub'
-            }
+    stage('Run Automated Tests') {
+        dir('backend') {
+            sh 'npm test'
         }
+    }
 
-        stage('Install Dependencies') {
-            steps {
-                dir('backend') {
-                    sh 'npm ci'
-                }
-            }
-        }
+    stage('Build Docker Images') {
+        sh 'docker compose -p pharmacy-management-system build'
+    }
 
-        stage('Run Automated Tests') {
-            steps {
-                dir('backend') {
-                    sh 'npm test'
-                }
-            }
-        }
+    stage('Deploy Application') {
+        sh 'docker compose -p pharmacy-management-system up -d'
+    }
 
-        stage('Build Docker Images') {
-            steps {
-                sh 'docker compose -p pharmacy-management-system build'
-            }
-        }
-
-        stage('Deploy Application') {
-            steps {
-                sh 'docker compose -p pharmacy-management-system up -d'
-            }
-        }
-
-        stage('Verify Deployment') {
-            steps {
-                sh 'docker compose -p pharmacy-management-system ps'
-            }
-        }
+    stage('Verify Deployment') {
+        sh 'docker compose -p pharmacy-management-system ps'
     }
 }
